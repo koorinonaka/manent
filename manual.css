@@ -1,0 +1,186 @@
+/* Manent マニュアル (manual.html)。style.css の後に読む。土台 (.lp のリセット、言語の木の切り替え、アイコン) は style.css のものを使う。
+   写真・色・書体は LP (lp.css) と同じ値。 */
+@font-face { font-family: "Zen Kaku Gothic New"; font-weight: 400; font-display: swap; src: url(assets/fonts/zen-400.woff2) format("woff2"); }
+@font-face { font-family: "Zen Kaku Gothic New"; font-weight: 700; font-display: swap; src: url(assets/fonts/zen-700.woff2) format("woff2"); }
+:root { --ground: #f1ecee; --ink: #1d2430; --soft: #56505c; --line: #1d243024; --st: #e4dce0; --pic-ink: #1d2430; --sea: url(assets/sea-1920.webp); }
+@media (min-width: 1921px), (min-resolution: 1.25dppx) { :root { --sea: url(assets/sea-2880.webp); } }
+@media (min-width: 2881px), (min-width: 1441px) and (min-resolution: 1.75dppx) { :root { --sea: url(assets/sea-3840.webp); } }
+@media (prefers-color-scheme: dark) { :root { --ground: #122129; --ink: #eee7ea; --soft: #a9b3b8; --line: #eee7ea2b; --st: #1d2f39; } }
+html { background: var(--ground); scrollbar-color: var(--soft) var(--ground); }
+body.pull { background: #e1d6d9; } /* iOS が頭より上へ引っぱられている間 (manual.js) は、写真の空の色 */
+
+/* .lp の overflow: hidden は sticky (目次の列、帯、図) を止めるので外す */
+.m { --font-text: "Zen Kaku Gothic New", "Yu Gothic UI", sans-serif; --font-display: var(--font-text); --g: var(--ground); --ink: inherit; --soft: inherit; --st: inherit; --separator: var(--line); --on-fill: currentColor;
+  --m: clamp(20px, 4.45vw, 96px); --rail: 208px; --rail-gap: 48px; --col-gap: 48px;
+  overflow: visible; background: var(--ground); font: 400 17px/1.85 var(--font-text); font-feature-settings: "palt"; }
+.m ::selection { background: #d9641e; color: #fff; }
+.m :focus-visible { box-shadow: none; outline: 3px solid #d9641e; outline-offset: 4px; border-radius: 0; }
+.m-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.nw { white-space: nowrap; }
+:where(.m) :where(h2, h3, dt) { scroll-margin-top: 24px; }
+
+/* ページの頭: LP の海の写真。舟は写真の 66.17% / 66.2% にある。舟を帯の 72% の高さに置き、枠をその周りに合わせる */
+.m-top { position: relative; container-type: size; height: clamp(max(400px, min(26vw, 600px)), 54svh, 600px); overflow: hidden; color: var(--pic-ink); }
+.m-ph, .m-pin { --W: max(100cqw, 194cqh); --H: calc(var(--W) / 1.7786); --ox: clamp(100cqw - var(--W), var(--bx, 66cqw) - var(--W) * .6617, 0px); --oy: calc(72cqh - var(--H) * .662); --p: 52cqh; --pw: calc(var(--p) / .607); --px: calc(var(--ox) + var(--W) * .6617 - var(--pw) * .6); --py: calc(72cqh - var(--p) * .6); position: absolute; background: var(--sea) var(--ox) var(--oy) / var(--W) var(--H) no-repeat, linear-gradient(#e1d6d9 62%, #314f5e 62%) var(--ox) var(--oy) / var(--W) var(--H) no-repeat; } /* 2 枚目は、写真が出るまでの空と海の色 (LP と同じ) */
+.m-ph { inset: 0; }
+.m-pin { left: var(--px); top: var(--py); width: var(--pw); height: var(--p); background-position: calc(var(--ox) - var(--px)) calc(var(--oy) - var(--py)); }
+.m-pin, .m-fig { box-shadow: 0 0 0 1px #ffffff8c, 0 18px 42px #0a141c4d; }
+.m-nav { position: absolute; inset: 26px var(--m) auto; display: flex; justify-content: space-between; font-size: 16px; line-height: 24px; }
+.m-nav .m-brand { font-weight: 700; font-size: 20px; }
+.m-nav span > * + * { margin-left: 24px; }
+.m-nav :is(a, button):hover, .m-foot a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.m-h1 { position: absolute; left: var(--m); top: 84px; font-weight: 700; font-size: clamp(30px, 3.75cqw, 64px); line-height: 1.3; letter-spacing: -.01em; }
+.m-lead { position: absolute; left: var(--m); top: calc(84px + clamp(30px, 3.75cqw, 64px) * 1.3 + 14px); max-width: min(24em, 42cqw); font-size: 18px; line-height: 1.8; text-wrap: balance; }
+
+/* 本文: 左に目次の列、真ん中に読む欄、右に図のステージ */
+.m-body { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); column-gap: var(--rail-gap); padding-left: var(--m); }
+.m-rail { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; overscroll-behavior: contain; padding: 48px 0 24px; scrollbar-width: thin; }
+.m-main { min-width: 0; padding-right: var(--m); }
+
+/* 目次: DS の設定窓のナビの行 (ホバーは fill-subtle、今いる節は 3 x 16 の印と太字) */
+.m-toc-h { padding: 0 12px 8px; font: 700 14px/20px var(--font-text); color: var(--soft); }
+.m-toc a { position: relative; display: block; padding: 6px 12px; border-radius: 4px; font: 400 14px/20px var(--font-text); color: var(--ink); }
+.m-toc a:hover { background: var(--fill-subtle); }
+.m-toc .is-open > a { font-weight: 700; }
+.m-toc-s { padding-bottom: 6px; }
+.m-toc-s a { padding: 5px 12px 5px 24px; color: var(--soft); }
+.m-toc-s a[aria-current] { color: var(--ink); font-weight: 700; }
+.m-toc a::before { content: ""; position: absolute; left: 0; top: 50%; width: var(--size-indicator-width); height: var(--size-indicator-height); margin-top: calc(var(--size-indicator-height) / -2); border-radius: var(--radius-4); background: var(--on-fill); opacity: 0; }
+.m-toc a[aria-current]::before { opacity: 1; }
+/* JS があるときだけ、今いる章のほかの節を畳む (JS が無ければ全部の節が出て、どれへも飛べる) */
+.js .m-toc li:not(.is-open) > .m-toc-s { display: none; }
+
+/* 1023 px 以下の目次: 頭の下の帯 (<details>)。開いた一覧は本文の上に重ね、本文を押し下げない */
+.m-tocm { display: none; position: sticky; top: 0; z-index: 5; background: var(--st); }
+.m-tocm > summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 var(--m); list-style: none; cursor: pointer; font: 400 14px/20px var(--font-text); }
+.m-tocm > summary::-webkit-details-marker { display: none; }
+.m-tocm-l { font-weight: 700; }
+.m-tocm-c { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--soft); }
+.m-tocm[open] > summary .o-ico { rotate: 180deg; }
+.m-tocm .m-toc { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100vh - 48px); overflow-y: auto; overscroll-behavior: contain; padding: 0 calc(var(--m) - 12px) 16px; background: var(--st); box-shadow: 0 12px 24px rgba(0,0,0,.24); }
+.m-tocm .m-toc-h { display: none; }
+
+/* 章 */
+.m-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--col-gap); }
+.m-row.is-wide { grid-template-columns: minmax(0, 1fr); }
+/* 1200 px 以上: 章を 2 列の grid にし、行はその中に溶かす。図のステージは --r 行目から --n 行 (次の図の行の手前か章の終わり) をまたぎ、図は sticky で残る */
+.m-ch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--col-gap); }
+.m-ch > .m-row { display: contents; }
+.m-ch .m-txt { grid-column: 1; grid-row: var(--r); }
+.m-ch .m-stg { grid-column: 2; grid-row: var(--r) / span var(--n); }
+.m-ch > .m-row.is-wide > .m-txt { grid-column: 1 / -1; }
+.m-txt { min-width: 0; padding-bottom: 64px; }
+.m-row.is-head > .m-txt { padding: 120px 0 48px; }
+.m-ch:first-child > .m-row.is-head > .m-txt { padding-top: 40px; }
+/* ステージ: 図は 1 枚ごとに 1 つの面。横の見出しの高さに揃え、その節を読む間は上に残す */
+.m-stg { min-width: 0; padding-bottom: 64px; }
+.m-row.is-head > .m-stg { margin-top: 120px; }
+.m-stg > .m-fig { position: sticky; top: 24px; }
+.m-h2 { font: 700 clamp(28px, 2.4vw, 40px)/1.4 var(--font-display); letter-spacing: -.005em; }
+.m-sum { max-width: 38em; margin-top: 12px; }
+.m-h3 { font: 700 21px/1.5 var(--font-display); }
+.m-txt > p, .m-txt > ul, .m-txt > ol { max-width: 38em; }
+.m-txt > * + * { margin-top: 12px; }
+.m-txt > .m-h3 + * { margin-top: 16px; }
+.m-txt > .m-note, .m-txt > .m-tbl { margin-top: 24px; }
+.m-txt > .m-note + .m-note { margin-top: 12px; }
+.m-txt > .m-tbl + p { margin-top: 20px; }
+.m-qa { max-width: 38em; margin-top: 24px; }
+.m-qa dt { font-weight: 700; }
+.m-qa dd { margin: 4px 0 0; }
+.m-qa dd + dt { margin-top: 20px; }
+.m-list { list-style: disc; padding-left: 1.3em; }
+.m-steps { list-style: decimal; padding-left: 1.6em; }
+.m-list li + li, .m-steps li + li { margin-top: 8px; }
+.m-steps li::marker { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* キー: DS の keycap (塗り keycap、角丸 4、Semibold) を 14 px に合わせた */
+.m-combo { font: inherit; white-space: nowrap; }
+.m-key { display: inline-block; min-width: 26px; height: 24px; padding: 0 7px; border-radius: var(--radius-4); background: var(--keycap); font: 700 14px/24px var(--font-text); color: var(--ink); text-align: center; vertical-align: 1px; }
+/* 文中のボタンの名前の左に置くアプリのアイコン。「 は字の左半分が空いているので詰める */
+.m-ic { width: 1.2em; height: 1.2em; margin-right: .2em; vertical-align: -.25em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.m-ic.is-quote { margin-right: -.2em; }
+.m-plus { padding: 0 3px; color: var(--soft); }
+/* 表: 本物の表。行を separator の線で分け、キーは右に揃える (DS のメニューのホットキーと同じ側) */
+.m-tbl { width: 100%; max-width: 38em; border-collapse: collapse; }
+.m-tbl td { padding: 9px 0; border-bottom: 1px solid var(--separator); vertical-align: middle; }
+.m-tbl tr:first-child td { border-top: 1px solid var(--separator); }
+.m-tbl td + td { padding-left: 24px; text-align: right; white-space: nowrap; }
+/* 注記: 塗りの面で、線は引かない。ヒントはステージの色、注意は DS の警告の帯 (danger-wash と error) */
+.m-note { display: grid; grid-template-columns: 18px minmax(0, 1fr); column-gap: 12px; max-width: 38em; padding: 14px 18px 14px 16px; border-radius: var(--radius-4); background: var(--st); }
+.m-note > .o-ico { margin-top: 5.5px; color: var(--ink); }
+.m-note.is-caution { background: var(--danger-wash); }
+.m-note.is-caution > .o-ico { color: var(--danger); }
+.m-note-t { margin-right: 10px; font-weight: 700; }
+
+/* 図: --st の面 (16:9 か 4:3)。縁と影は LP のピンと同じ。小さい静止画は拡大せず、面の中央に等倍で置く */
+.m-fig { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; overflow: hidden; background: var(--st); }
+.m-fig.is-43 { aspect-ratio: 4 / 3; }
+.m-fig > img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.m-fig.is-gif > img { width: 100%; }
+/* 動く図のボタン: 画像の右下から 12。画像の上の面なのでテーマに関係なく DS の veil のダークの値 */
+.m-fig-btn { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--radius-4); background: rgba(10,10,12,.9); color: #FFFFFF; }
+.m-fig-btn:hover { background: rgba(40,40,46,.92); }
+.m-fig-btn[hidden] { display: none; }
+.m-fig.is-gif > .is-zoom { right: 60px; }
+.m-fig:has(> .is-zoom:not([hidden])) > img { cursor: zoom-in; }
+/* the enlarged figure: as large as the window, and never under 1000 px wide, so a phone pans over it at a readable size */
+.m-zoom { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--ground); }
+.m-zoom::backdrop { background: var(--ground); }
+.m-zoom-v { display: grid; width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain; cursor: zoom-out; }
+.m-zoom-v > img { display: block; margin: auto; width: max(min(1000px, var(--w)), min(100vw, 100dvh * var(--ar), var(--w))); height: auto; }
+.m-zoom > .m-fig-btn { top: 12px; bottom: auto; }
+.m-txt a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; }
+.m-txt a:hover { text-decoration-thickness: 2px; }
+.m-fig-btn .o-ico { width: 20px; height: 20px; }
+.m-fig-btn .is-play, .m-fig-btn.is-paused .is-pause { display: none; }
+.m-fig-btn.is-paused .is-play { display: block; }
+
+/* フッター */
+.m-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 120px var(--m) 24px; font: 400 15px/24px var(--font-text); color: var(--soft); }
+.m-foot nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.m-foot nav a { color: var(--ink); }
+
+/* 動き: 目次の印の移動 (120 ms)、図の入り (下から上がって出る、1 回だけ)。reduced-motion では止める */
+@media (prefers-reduced-motion: no-preference) {
+  .m-toc a::before { transition: opacity .12s ease-out; }
+  .m-tocm > summary .o-ico { transition: rotate .12s ease-out; }
+  .js .m-fig.is-pre { opacity: 0; translate: 0 16px; }
+  .js .m-fig { transition: opacity .36s cubic-bezier(.2,.7,.3,1), translate .36s cubic-bezier(.2,.7,.3,1); }
+}
+
+@media (max-width: 1199px) {
+  .m { --rail: 192px; --rail-gap: 40px; }
+  .m-top { height: clamp(460px, 54svh, 600px); }
+  .m-pin { --p: 42cqh; }
+  .m-lead { max-width: none; right: var(--m); }
+  .m-row { grid-template-columns: minmax(0, 1fr); }
+  .m-ch { display: block; }
+  .m-ch > .m-row { display: grid; }
+  .m-ch .m-txt, .m-ch .m-stg { grid-column: auto; grid-row: auto; }
+  .m-row.has-fig > .m-txt { padding-bottom: 24px; }
+  /* (0,2,0) なので、3 列のときの .m-row.is-head > .m-stg にも勝つ */
+  .m-row > .m-stg, .m-row.is-head > .m-stg { margin: 0 0 64px; padding: 0; }
+  .m-stg > .m-fig { position: relative; top: 0; }
+}
+@media (max-width: 1023px) {
+  .m-tocm { display: block; }
+  .m-body { display: block; padding: 0 var(--m); }
+  .m-rail { display: none; }
+  .m-main { padding-right: 0; }
+  .m-sum, .m-txt > p, .m-txt > ul, .m-txt > ol, .m-note, .m-tbl, .m-qa { max-width: none; }
+  :where(.m) :where(h2, h3, dt) { scroll-margin-top: 72px; }
+  .m-foot { flex-direction: column; padding: 96px var(--m) 24px; }
+}
+@media (max-width: 767px) {
+  .m-top { height: 460px; }
+  .m-ph, .m-pin { --bx: 60cqw; }
+  .m-nav .is-wide { display: none; }
+  .m-h1 { top: 70px; }
+  .m-lead { top: 118px; font-size: 16px; line-height: 1.7; }
+  .m-row.is-head > .m-txt { padding-top: 88px; }
+  .m-foot { padding-top: 80px; }
+  /* 値の欄: キーの組は .m-combo が、「オン」などの字は keep-all が 1 かたまりに保ち、その間でだけ折り返す */
+  .m-tbl td { overflow-wrap: anywhere; }
+  .m-tbl td + td { padding-left: 16px; white-space: normal; word-break: keep-all; overflow-wrap: normal; }
+}

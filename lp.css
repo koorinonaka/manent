@@ -1,0 +1,109 @@
+/* Manent LP (index.html). Loaded after style.css, which supplies the toolbars (.o-*) and is shared with manual.html.
+   One pinned piece stays in one place in the window while the sections change around it: every section clips its own
+   position:fixed layer (clip-path), so the page needs no scroll script.
+   The boat sits at 66.17% / 66.2% of the photo; everything that must line up with it is computed from that point. */
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:400;font-display:swap;src:url(assets/fonts/zen-400.woff2) format("woff2")}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;font-display:swap;src:url(assets/fonts/zen-700.woff2) format("woff2")}
+:root{--ground:#f1ecee;--ink:#1d2430;--soft:#56505c;--line:#1d243024;--pic-ink:#1d2430;--sea:url(assets/sea-1920.webp)}
+@media(min-width:1921px),(min-resolution:1.25dppx){:root{--sea:url(assets/sea-2880.webp)}}
+@media(min-width:2881px),(min-width:1441px) and (min-resolution:1.75dppx){:root{--sea:url(assets/sea-3840.webp)}}
+@media(prefers-color-scheme:dark){:root{--ground:#122129;--ink:#eee7ea;--soft:#a9b3b8;--line:#eee7ea2b}}
+html[lang=ja] .t[lang=en],html[lang=en] .t[lang=ja]{display:none}
+/* iOS paints this color past both ends of the page and behind the browser's toolbar. main.js: .sea while the photo is at the bottom of the view, .pull while the page is pulled down.
+   The classes sit on body, never on html: --sea lives on html, and a restyle there can drop the photo while it loads. main carries the ground */
+html{background:var(--ground);scroll-behavior:auto;scrollbar-color:var(--soft) var(--ground)}
+*,*::before,*::after{box-sizing:border-box}
+body.sea{background:#314f5e}body.pull{background:#e1d6d9}main{background:var(--ground)}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 18px/1.9 "Zen Kaku Gothic New","Yu Gothic UI",sans-serif;font-feature-settings:"palt";word-break:auto-phrase}
+h1,h2,p,dl,dd{margin:0}a{color:inherit;text-underline-offset:.3em}::selection{background:#d9641e;color:#fff}:focus-visible{outline:3px solid #d9641e;outline-offset:4px}
+.sp{display:none}.t[lang=en]{word-break:normal}.t[lang=en] :is(h1,.h1){letter-spacing:-.02em}
+/* photo and pinned piece share one box size, so they line up at any window size */
+.stage,.fix{container-type:size;height:100svh;width:100%}
+.hero,.step{position:relative;clip-path:inset(0)}
+.fix{position:fixed;left:0;top:0;pointer-events:none;z-index:2}
+.ph,.pin{--W:max(100cqw,177.86cqh);--H:calc(var(--W)/1.7786);--ox:calc((100cqw - var(--W))*.4);--oy:calc((100cqh - var(--H))*.6);--pw:min(39cqw,64cqh,760px);--p:calc(var(--pw)*.607);--px:min(var(--ox) + var(--W)*.6617 - var(--pw)*.6,100cqw - var(--pw) - 24px);--py:calc(var(--oy) + var(--H)*.662 - var(--p)*.6)}
+/* the sky and sea colors under the photo keep the text readable until it is drawn */
+.ph{position:absolute;inset:0;background:var(--sea) var(--ox) var(--oy)/var(--W) var(--H) no-repeat,linear-gradient(#e1d6d9 62%,#314f5e 62%) var(--ox) var(--oy)/var(--W) var(--H) no-repeat}
+/* the small white text sits on wave crests; this shade keeps it at 4.5:1 */
+.hero .ph::after{content:"";position:absolute;inset:auto 0 0;height:min(220px,50%);background:linear-gradient(0deg,#0a141c47 55%,#0a141c00)}
+.pin{position:absolute;left:var(--px);top:var(--py);width:var(--pw);height:var(--p)}
+/* the pins take the clicks, so a link that scrolls under one cannot be pressed */
+.step .pin{pointer-events:auto}
+.pc{position:absolute;inset:0;background:var(--sea) calc(var(--ox) - var(--px)) calc(var(--oy) - var(--py))/var(--W) var(--H) no-repeat;box-shadow:0 0 0 1px #ffffff8c,0 18px 42px #0a141c4d}
+.pin>div{position:absolute;inset:0;font:400 14px/20px var(--font-text);color:var(--text-primary)}
+.tb{position:absolute;right:0;bottom:calc(100% + 8px);white-space:nowrap}
+.pin .o-acrylic{background:#1f1f23f2;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 1px #ffffff1f,0 6px 18px #0a141c40}
+.hero nav{position:absolute;inset:26px clamp(20px,4.45cqw,96px) auto;display:flex;justify-content:space-between;font-size:16px;line-height:24px;color:var(--pic-ink)}
+nav a,footer a{text-decoration:none}:is(nav,footer) :is(a,button):hover{text-decoration:underline}nav button{padding:0;border:0;background:none;color:inherit;font:inherit;text-underline-offset:.3em;cursor:pointer}nav .nm{font-weight:700;font-size:20px}nav span *+*,footer a+a,small a+a{margin-left:24px}
+h1,.h1{position:absolute;left:clamp(20px,4.45cqw,96px);top:84px;font-weight:700;font-size:clamp(30px,3.75cqw,72px);line-height:1.3;letter-spacing:-.01em;color:var(--pic-ink)}
+.cta{position:absolute;right:clamp(20px,4.45cqw,96px);top:88px;color:var(--pic-ink)}
+.cta small{display:block;margin-top:10px;font-size:15px;line-height:1.5;text-align:right}
+.btn{display:block;width:max-content;margin-left:auto;padding:16px 26px;border-radius:5px;background:var(--pic-ink);color:#fff;font-weight:700;font-size:18px;line-height:24px;text-decoration:none;transition:background .15s}
+.btn:hover{background:#34405a}
+/* a step's text comes in with the scroll, stops at --ty for --hold of scrolling while the pin plays its part, then moves on */
+.step{--ty:42svh;--sh:110svh;--hold:60svh;height:calc(var(--sh) + var(--hold));padding-top:var(--ty)}
+.tx{position:sticky;top:var(--ty);height:calc(var(--sh) - var(--ty));margin-left:clamp(20px,4.45vw,96px);width:min(35vw,470px)}
+h2{font-weight:700;font-size:clamp(28px,2.4vw,40px);line-height:1.4;letter-spacing:-.005em}
+.tx p{margin-top:16px;text-wrap:pretty}
+.tx a{display:inline-block;color:inherit;text-underline-offset:.28em}.tx a:hover{text-decoration-thickness:2px}
+.more .btn{margin:56px 0 0;background:var(--ink);color:var(--ground)}.more .btn:hover{background:color-mix(in srgb,var(--ink) 86%,var(--ground))}
+.memo{position:absolute;right:0;top:-9%;width:max(64%,252px)}
+.memo-t{padding:14px 20px;background:#202024;color:#fff;font:400 18px/1.75 "MS Gothic",monospace;opacity:.6;box-shadow:0 0 0 1px #ffffff80}
+.memo-t span{display:block;margin-top:30px}
+.op{position:absolute!important;left:184px;top:calc(100% + 4px);width:247px}
+.sl{position:relative;height:16px}.sl::before,.sl i{content:"";position:absolute;left:0;right:0;top:6px;height:4px;border-radius:2px;background:#ffffff3d}.sl i{right:50%;background:#fff}.sl b{position:absolute;left:50%;top:0;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff}
+/* the video pin: the page's own photo with only the boat moving (the swell of reel/swell.ps1), so the picture lies exactly where the pins before and after have it.
+   Over it, the app's own recording of the playback band (rows 0 to 88 of 248) and the film strip (rows 105 to 247); the sea between them is clipped away */
+.sw{position:absolute;left:calc(var(--ox) - var(--px) + var(--W)*.58906);top:calc(var(--oy) - var(--py) + var(--H)*.62251);width:calc(var(--W)*.140625);height:calc(var(--H)*.07781);background:url(assets/swell-sea.webp) 0 0/100% 100%}
+.sw::after{content:"";position:absolute;inset:0;background:url(assets/swell-boat.webp) 0 0/100% 100%;transform-origin:50% 59.5%;animation:swell 2.08s linear infinite}
+@keyframes swell{0%{transform:translate(0.00%,-0.00%) rotate(-0.00deg)}6.25%{transform:translate(0.09%,-0.20%) rotate(-0.09deg)}12.5%{transform:translate(0.67%,-1.09%) rotate(-0.00deg)}18.75%{transform:translate(1.85%,-1.62%) rotate(0.71deg)}25%{transform:translate(3.24%,-0.00%) rotate(1.63deg)}31.25%{transform:translate(4.14%,3.64%) rotate(1.59deg)}37.5%{transform:translate(3.91%,6.35%) rotate(0.00deg)}43.75%{transform:translate(2.39%,5.06%) rotate(-2.21deg)}50%{transform:translate(0.00%,0.00%) rotate(-3.25deg)}56.25%{transform:translate(-2.39%,-5.06%) rotate(-2.21deg)}62.5%{transform:translate(-3.91%,-6.35%) rotate(-0.00deg)}68.75%{transform:translate(-4.14%,-3.64%) rotate(1.59deg)}75%{transform:translate(-3.24%,-0.00%) rotate(1.63deg)}81.25%{transform:translate(-1.85%,1.62%) rotate(0.71deg)}87.5%{transform:translate(-0.67%,1.09%) rotate(0.00deg)}93.75%{transform:translate(-0.09%,0.20%) rotate(-0.09deg)}100%{transform:translate(-0.00%,0.00%) rotate(-0.00deg)}}
+@media(prefers-reduced-motion:reduce){.sw::after{animation:none}}
+.vd{position:absolute;left:0;top:calc(var(--p) - var(--pw)*.0934);width:100%;aspect-ratio:942/248;clip-path:polygon(0 0,100% 0,100% 35.48%,0 35.48%,0 42.34%,100% 42.34%,100% 99.6%,0 99.6%)}
+.tr{position:absolute;left:0;width:100%;aspect-ratio:942/142;top:calc(100% + var(--pw)*.018);box-shadow:0 0 0 1px #ffffff1f,0 6px 18px #0a141c40}
+.an{position:absolute;width:max(var(--W)*.33,min(var(--W)*.5,var(--pw)*var(--fit,1.7)));aspect-ratio:5/3;left:calc(var(--ox) + var(--W)*.6617 - var(--px));top:calc(var(--oy) + var(--H)*.662 - var(--py));transform:translate(-50%,-50%)}.nb{white-space:nowrap}
+.dim{background:#0b2029}.dimmed::after{content:"";position:absolute;inset:0;background:#00000080}
+.dim{--ty:0px;--foot:56px}.dim .tx{color:#fff;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(10svh + var(--foot))}
+.dim .pc{box-shadow:0 0 0 2px #fff,0 0 0 3px #0000004d,0 0 14px 3px #0000006b}.tag{position:absolute;left:-3px;bottom:calc(100% + 11px)}
+.end,.end :is(.fix,.stage){height:100dvh}.end .fix{z-index:0}.end .stage{position:fixed;left:0;top:0;z-index:1}
+.more,.req{padding:clamp(88px,11vw,168px) clamp(20px,4.45vw,96px) 0;background:var(--ground);position:relative}
+/* The showreel is the first pin: --k (main.js, 0 to 1 over the first 60svh) takes it from the size of the first screen to the place every later pin has. */
+.hero:not(.end){height:160svh}.hero:not(.end) .stage{position:sticky;top:0}
+/* Side by side, the first screen shows only the picture of the video (850 of its 1080 rows): its caption band would be a second headline under the h1. The band opens blank as the video shrinks, and its words fade in with the toolbar.
+   The sizes and the top come from the horizon: 62.1% of the photo's height, and 23.05% of the video's width below the picture's top, 21.22% above its bottom. */
+.p0{--k:0;--t:208px;--g:clamp(20px,4.45cqw,96px);--cr:.4427;--hz:calc(var(--oy) + var(--H)*.621);--rw:min(100cqw - 2*var(--g),(var(--hz) - var(--t))/.2305,(100cqh - 36px - var(--hz))/.2122);--rt:calc(var(--hz) - var(--rw)*.2305);--h:calc(var(--w)*var(--cr) + (var(--p) - var(--pw)*var(--cr))*var(--k));--w:calc(var(--rw) + (var(--pw) - var(--rw))*var(--k));--rl:calc((100cqw - var(--rw))/2)}
+.pin.p0{left:calc(var(--rl) + (var(--px) - var(--rl))*var(--k));top:calc(var(--rt) + (var(--py) - var(--rt))*var(--k));width:var(--w);height:var(--h);background:#e8dfe0;box-shadow:0 0 0 1px #ffffff8c,0 18px 42px #0a141c4d}
+.p0::after{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--h) - var(--w)*var(--cr));background:#e8dfe0;opacity:calc(4 - var(--k)*4);pointer-events:auto}
+.p0 .tb{opacity:calc(var(--k)*4 - 3)}.p0.on .tb{pointer-events:auto}
+/* it takes the clicks, so nothing that scrolls under it can be pressed */
+/* the pins are a little taller than 16:9: the rest is the color of the video's own caption band */
+.vb{position:absolute;right:12px;bottom:12px;display:flex;gap:8px;pointer-events:auto}.vb[hidden]{display:none}
+.vb button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:4px;background:#0a0a0ce6;color:#fff;cursor:pointer}.vb button:hover{background:#28282eeb}.vb svg{width:20px;height:20px}
+.vb .is-on>:first-child,.vb button:not(.is-on)>:last-child{display:none}
+.reel{position:absolute;left:0;bottom:0;width:100%;height:calc(var(--w)*.5625);clip-path:inset(max(0px,var(--w)*.5625 - var(--h)) 0 0);pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.hero:not(.end){height:100svh}}
+.more dl{display:grid;grid-template-columns:1fr 1fr;gap:56px clamp(40px,7vw,120px);margin-top:56px;max-width:1120px}
+dt{font-weight:700;font-size:20px}.more dd{margin-top:6px;max-width:30em;color:var(--soft)}
+.req{padding-bottom:clamp(88px,11vw,168px)}.req dl{margin:40px 0 32px;max-width:1000px}.req dl div{display:grid;grid-template-columns:9em 1fr;column-gap:16px;padding:14px 0;border-top:1px solid var(--line)}.req dl div:last-child{border-bottom:1px solid var(--line)}.req dt{font-size:18px}.req p{max-width:44em;margin-top:12px;font-size:16px;color:var(--soft)}
+footer{position:absolute;left:clamp(20px,4.45cqw,96px);right:clamp(20px,4.45cqw,96px);bottom:24px;display:flex;justify-content:space-between;font-size:15px;color:#fff}
+@media(max-width:1300px){.p3 .tb{zoom:.77}}@media(max-width:1060px){.p3 .tb{zoom:.68}}@media(max-width:920px){.p3 .tb{zoom:.6}.op{left:120px}}
+/* Three layouts: side by side (above), stacked for narrow or upright windows, and side by side again for short ones. */
+@media(max-width:800px) and (min-height:561px),(max-aspect-ratio:6/5){
+ body{font-size:17px;line-height:1.85}.sp{display:inline}.gh{display:none}
+ .ph,.pin{--fit:2.16;--W:max(100cqw,189cqh);--ox:calc(50cqw - var(--W)*.6617);--oy:0px;--pw:min(100cqw - 40px,46cqh);--p:calc(var(--pw)*.657);--px:calc(50cqw - var(--pw)*.5);--py:calc(var(--H)*.662 - var(--p)*.72)}
+ h1,.h1{top:70px;font-size:38px;line-height:1.35}.cta{top:auto;bottom:22px;left:clamp(20px,4.45cqw,96px)}.btn{width:auto;text-align:center;margin:0}.cta small{text-align:center;color:#fff}
+ .end .cta{bottom:70px}.step{--ty:76px;--sh:118svh}.dim .tx{display:block;padding:0}.tx{width:auto;margin-right:20px}h2{font-size:28px}.tx p{margin-top:10px}
+ .memo{width:70%}.memo-t{font-size:14px;padding:10px 12px}.memo .tb{zoom:.86}.op{left:auto;right:0}
+ .pin:not(.p1,.p2,.p3) .tb,.p2 .tb{zoom:.9}.p3 .tb{zoom:.53}.p0{--t:204px;--cr:.5625;--rt:var(--t);--rw:min(100cqw - 2*var(--g),(100cqh - var(--t) - 36px)*16/9)}.more dl{grid-template-columns:1fr;gap:34px;margin-top:32px}.req dl div{grid-template-columns:6.5em 1fr}footer span:first-child{display:none}
+}
+@media(max-width:800px) and (min-height:561px) and (max-height:760px),(max-aspect-ratio:6/5) and (max-height:760px){.step{--ty:54px}h2{font-size:25px}.tx p{font-size:15px;line-height:1.7;margin-top:6px}.pin:not(.p3) .tb,.p1 .memo .tb{zoom:.76}.p3 .tb{zoom:.45}.memo{top:0}.p1 .o-pop{display:none}}
+@media(max-aspect-ratio:6/5) and (max-height:620px){.btn{padding:11px 16px}.cta{bottom:14px}.cta small{margin-top:6px;font-size:13px}.end .cta{bottom:56px}h1,.h1{top:62px;font-size:33px}h2{font-size:23px}.tx p{font-size:14px;line-height:1.6}.pin:not(.p3) .tb,.p1 .memo .tb{zoom:.7}}
+@media(max-width:352px){.pin:not(.p3) .tb,.p1 .memo .tb{zoom:.76}.p3 .tb{zoom:.45}}
+@media(max-width:352px) and (max-height:540px){.step{--ty:44px}.p3 .tb{zoom:.38}}
+@media(min-width:700px) and (min-height:1000px) and (max-aspect-ratio:6/5){.p3 .tb{zoom:.72}}
+@media(max-width:960px){.t[lang=en] .hero .sp{display:inline}}
+@media(max-height:560px) and (min-aspect-ratio:1201/1000){.p0{--t:138px}.t[lang=en] .p0{--t:156px}.vd{clip-path:inset(0 0 64.52%)}.step{--ty:12svh}.dim{--ty:0px;--foot:14px}.tx{width:36vw}h2{font-size:24px}.more h2,.req h2{font-size:26px}.tx p{font-size:15px;line-height:1.7;margin-top:8px}.p1 .o-pop,.pin .tr{display:none}.pin .tb{zoom:.7}.p3 .tb{zoom:.4}.memo{width:64%}.memo-t{padding:8px 10px;font-size:11px}.memo-t span{margin-top:12px}h1,.h1{top:66px;font-size:30px}.cta{top:66px}.hero:not(.end) .cta small{display:none}}
+@media(max-width:740px) and (max-height:560px) and (min-aspect-ratio:1201/1000){.tx p{font-size:13.5px;line-height:1.6}h2{font-size:20px}h1,.h1{font-size:22px}.sp,.gh{display:inline}.btn{padding:9px 14px;font-size:15px}.pin .tb{zoom:.55}.p3 .tb{zoom:.36}}
+@media print{.fix{position:absolute}}
+/* the showreel is sticky, not fixed: it moves with the photo when iOS pulls the page down, and stays put while scrolling, with no script to lag behind.
+   .hold reaches one screen past the header, so it never lets go before the header's clip-path has covered it */
+.hold{position:absolute;left:0;top:0;width:100%;height:calc(100% + 100svh);z-index:2;pointer-events:none}.hold .fix{position:sticky}
